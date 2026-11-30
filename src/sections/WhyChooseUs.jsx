@@ -74,9 +74,32 @@ function WhyChooseUs() {
                   delay: index * 0.12,
                 }}
               >
-                <div className="why-card-icon">
+                <motion.div
+                  className="why-card-icon"
+                  initial={{ opacity: 0, scale: 0.72, rotate: -8 }}
+                  whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                  viewport={{ once: true }}
+                  animate={{
+                    y: [0, -5, 0],
+                  }}
+                  whileHover={{
+                    scale: 1.12,
+                    rotate: [0, 180, 360],
+                  }}
+                  transition={{
+                    opacity: { duration: 0.45, delay: index * 0.12 },
+                    scale: { type: 'spring', stiffness: 260, damping: 18, delay: index * 0.12 },
+                    rotate: { duration: 0.65, ease: 'easeInOut' },
+                    y: {
+                      duration: 2.4 + index * 0.18,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                      delay: index * 0.15,
+                    },
+                  }}
+                >
                   <Icon size={30} strokeWidth={1.8} />
-                </div>
+                </motion.div>
 
                 <h3>{item.title}</h3>
 

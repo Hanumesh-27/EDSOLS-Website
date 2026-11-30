@@ -37,13 +37,16 @@ function TechStack() {
 
         <div className="tech-tabs">
           {techCategories.map((category, index) => (
-            <button
+            <motion.button
               key={category.name}
               className={`tech-tab ${activeCategory === index ? 'active' : ''}`}
               onClick={() => setActiveCategory(index)}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 24 }}
             >
               {category.name}
-            </button>
+            </motion.button>
           ))}
         </div>
 
@@ -60,10 +63,10 @@ function TechStack() {
             <motion.div
               key={activeCategory}
               className="tech-grid"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
+              initial={{ opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -18 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             >
               {active.technologies.map((technology, index) => (
                 <motion.div
