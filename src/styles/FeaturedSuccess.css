@@ -34,7 +34,7 @@
 }
 
 .featured-heading h2 span {
-  color: #c5f467;
+  color: var(--orange) !important;
 }
 
 .featured-heading p {

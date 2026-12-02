@@ -14,7 +14,7 @@
 
 .products-eyebrow {
   display: inline-block;
-  color: #c4f45b;
+  color: var(--orange) !important;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -50,7 +50,7 @@
 .products-hero h1 span,
 .products-section-heading h2 span,
 .products-cta h2 span {
-  color: #c4f45b;
+  color: var(--orange) !important;
 }
 
 .products-hero p {
@@ -102,7 +102,7 @@
 }
 
 .product-number {
-  color: #c4f45b;
+  color: var(--orange) !important;
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 700;
@@ -143,11 +143,11 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #c4f45b;
+  background: var(--orange);
 }
 
 .product-status {
-  color: #c4f45b;
+  color: var(--orange) !important;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -158,8 +158,8 @@
   height: 8px;
   margin-right: 9px;
   border-radius: 50%;
-  background: #c4f45b;
-  box-shadow: 0 0 12px rgba(196, 244, 91, 0.6);
+  background: var(--orange);
+  box-shadow: 0 0 12px rgba(255, 122, 0, 0.6);
 }
 
 .product-image {
@@ -206,7 +206,7 @@
 }
 
 .lifecycle-card:hover {
-  border-color: #c4f45b;
+  border-color: var(--orange);
 }
 
 .lifecycle-number {
@@ -216,7 +216,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #c4f45b;
+  background: var(--orange);
   color: #080a08;
   font-weight: 800;
 }
@@ -263,7 +263,7 @@
   padding: 18px 28px;
   border: 0;
   border-radius: 8px;
-  background: #c4f45b;
+  background: var(--orange);
   color: #080a08;
   text-decoration: none;
   font: 700 14px/1.2 var(--sans);

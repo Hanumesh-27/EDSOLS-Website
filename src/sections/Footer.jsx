@@ -80,9 +80,9 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>© 2026 EDSOLS INNOVATION PRIVATE LIMITED</p>
-        <a href="#terms">
+        <Link to="/terms-of-service">
           TERMS OF USE <ArrowUpRight size={14} />
-        </a>
+        </Link>
       </div>
     </footer>
   )

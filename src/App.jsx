@@ -15,12 +15,20 @@ import Products from './sections/Products'
 import Services from './sections/Services'
 import FoundersProgram from './sections/FoundersProgram'
 import ContactFormProvider from './components/ContactFormProvider'
+import TermsOfService from './sections/TermsOfService'
 
 function Home() {
   return (
     <main className="app-container">
       <Navbar />
       <Hero />
+      <div className="capabilities-marquee" aria-hidden="true">
+        <div className="capabilities-marquee-track">
+          {['AI engineering', 'Custom software', 'Product design', 'Cloud & infrastructure', 'Automation', 'AI engineering', 'Custom software', 'Product design', 'Cloud & infrastructure', 'Automation'].map((capability, index) => (
+            <span key={`${capability}-${index}`}>{capability}</span>
+          ))}
+        </div>
+      </div>
       <Affiliations />
       <Mission />
       <WhyChooseUs />
@@ -44,6 +52,7 @@ function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/founders-program" element={<FoundersProgram />} />
         <Route path="/founders" element={<FoundersProgram />} />
+        <Route path="/terms-of-service" element={<TermsOfService />} />
       </Routes>
     </ContactFormProvider>
   )

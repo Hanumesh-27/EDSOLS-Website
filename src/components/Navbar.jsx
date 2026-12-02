@@ -1,11 +1,29 @@
 
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Link, NavLink } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import { useContactForm } from './useContactForm'
 
 function Navbar() {
   const { openContactForm } = useContactForm()
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  function handleContactClick() {
+    setIsMenuOpen(false)
+    openContactForm()
+  }
+
+  useEffect(() => {
+    function updateScrollState() {
+      setIsScrolled(window.scrollY > 24)
+    }
+
+    updateScrollState()
+    window.addEventListener('scroll', updateScrollState, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrollState)
+  }, [])
 
   const links = [
     { name: 'Home', href: '/' },
@@ -16,7 +34,7 @@ function Navbar() {
 
   return (
     <motion.header
-      className="navbar"
+      className={`navbar${isScrolled ? ' is-scrolled' : ''}${isMenuOpen ? ' menu-open' : ''}`}
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: 'easeOut' }}
@@ -32,11 +50,30 @@ function Navbar() {
         <ul id="mobile-navigation" className="nav-links">
           {links.map((link) => (
             <li key={link.name}>
-              <Link to={link.href}>
+              <NavLink
+                to={link.href}
+                end={link.href === '/'}
+                onClick={() => setIsMenuOpen(false)}
+              >
                 {link.name}
-              </Link>
+              </NavLink>
             </li>
           ))}
+          <li className="mobile-nav-item">
+            <a
+              href="https://edu.edsols.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              EDU Website
+            </a>
+          </li>
+          <li className="mobile-nav-item">
+            <button type="button" onClick={handleContactClick}>
+              Let's Talk <ArrowUpRight size={17} />
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -45,6 +82,7 @@ function Navbar() {
         href="https://edu.edsols.in/"
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => setIsMenuOpen(false)}
       >
         EDU Website
       </a>
@@ -52,9 +90,19 @@ function Navbar() {
       <button
         type="button"
         className="nav-cta"
-        onClick={openContactForm}
+        onClick={handleContactClick}
       >
         Let's Talk <ArrowUpRight size={15} />
+      </button>
+      <button
+        type="button"
+        className="nav-mobile-toggle"
+        aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={isMenuOpen}
+        aria-controls="mobile-navigation"
+        onClick={() => setIsMenuOpen((open) => !open)}
+      >
+        {isMenuOpen ? <X size={21} /> : <Menu size={21} />}
       </button>
     </motion.header>
   )
