@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
 
 @import "tailwindcss";
 
@@ -29,11 +29,11 @@
   --accent: var(--ultraviolet);
 
   /* Typography */
-  --sans: 'Poppins', sans-serif;
-  --body: 'Poppins', sans-serif;
-  --heading: 'Poppins', sans-serif;
-  --subheading: 'Poppins', sans-serif;
-  --button: 'Poppins', sans-serif;
+  --sans: 'Audiowide', sans-serif;
+  --body: 'Audiowide', sans-serif;
+  --heading: 'Audiowide', sans-serif;
+  --subheading: 'Audiowide', sans-serif;
+  --button: 'Audiowide', sans-serif;
 
   font-family: var(--sans);
   color: var(--text);
